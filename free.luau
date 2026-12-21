@@ -33,7 +33,6 @@ s.startergui:SetCore("SendNotification", {
 });
 
 
-
 local postrem = nil
 local function fire(...)
 
@@ -108,6 +107,22 @@ local function defineplayer()
     local rig = char and char:FindFirstChild("Rig_" .. plr.Name)
 
     return plr, char, root, hum, rig
+end
+
+local lastafkcheck = os.clock()
+local function checkafk()
+    if os.clock() - lastafkcheck >= 0.5 then
+        lastafkcheck = os.clock()
+
+        local plr = defineplayer()
+        local plrgui = plr and plr:FindFirstChild("PlayerGui")
+        local int = plrgui and plrgui:FindFirstChild("Interface")
+        local playing = int and int:FindFirstChild("Playing")
+        local yes = playing and playing:FindFirstChild("Yes")
+        if playing and yes and playing.Visible then
+            pressgui(yes)
+        end
+    end
 end
 
 local function definetitans()
@@ -404,6 +419,7 @@ task.spawn(function()
         task.spawn(hitnormal)
         task.spawn(checkretry)
         task.spawn(checkreload)
+        task.spawn(checkafk)
 
         task.wait(0.1)
     end
