@@ -1,0 +1,69 @@
+================================================================================
+ AOTR Suite — loadstring snippets
+================================================================================
+
+الملفات الجاهزة:
+  dist\AOTR.lua              (352 KB)  النسخة الكاملة، فيها Rayfield
+  dist\AOTR-standalone.lua   (158 KB)  بدون أي مكتبة خارجية — تلصقها مباشرة
+  dist\loader.lua            (11 KB)  اللودر
+
+الرابط المنشور:
+  https://raw.githubusercontent.com/v01dst/AOTR-Suite/main/dist/AOTR-standalone.lua
+
+
+1) الأسهل — السكربت المدمج (بدون لودر، بدون تحميل)
+--------------------------------------------------------------------------------
+loadstring(game:HttpGet("https://raw.githubusercontent.com/v01dst/AOTR-Suite/main/dist/AOTR-standalone.lua"))()
+
+
+2) اللودر (يفتح نافذة على الشاشة تعرض كل خطوة)
+--------------------------------------------------------------------------------
+loadstring(game:HttpGet("https://raw.githubusercontent.com/v01dst/AOTR-Suite/main/dist/loader.lua"))()
+
+اللودر بيحاول بالترتيب:
+  1. game:HttpGet
+  2. game.HttpGet
+  3. كل اسم معروف لـ http client في الـ executors (syn/fluxus/http/krnl/delta/http_request/request)
+  4. ملف AOTR.lua الموجود في مجلد الـ executor
+وبيقبل الملف لو طلع HTML بدل Lua (فحص العلامة AOTR Suite)، وكامّل مرة واحدة
+عند أول تحميل.
+
+
+3) من ملف محلي في مجلد الـ executor
+--------------------------------------------------------------------------------
+loadstring(readfile("AOTR.lua"))()
+
+
+4) مع إعدادات قبل التشغيل
+--------------------------------------------------------------------------------
+getgenv().TekkitConfig = {
+	AutoFarm = true,
+	FarmMethod = "Blade",        -- "Blade" | "Hover" | "Teleport"
+	AutoStart = true,
+	AutoStartMap = "Shiganshina",
+	AutoStartDifficulty = "Hardest (w/ Freedom)",
+	ItemtoBuyWith = "Pumpkins",  -- "Canes" | "Gems" | "Pumpkins"
+	Boosts = { "2x Gold Boost [2h]" },
+	Webhook = true,
+	WebhookLink = "https://discord.com/api/webhooks/...",
+}
+loadstring(game:HttpGet("https://raw.githubusercontent.com/v01dst/AOTR-Suite/main/dist/AOTR-standalone.lua"))()
+
+
+================================================================================
+ ملاحظة عن لزوم stand-alone
+================================================================================
+
+لأغلب الـ executors (ومنهم Xeno) الـ game:GetObjects محجوب، وRayfield بيعتمد
+عليه لتحميل نافذته، فبيسقط. النسخة standalone مبنية بـ Instance.new بس
+وبتشتغل في أي executor. لو الـ executor بتاعك سمح بـ GetObjects، النسخة
+الكاملة (AOTR.lua) هي الأحلى شكلاً.
+
+
+================================================================================
+ تحديث السكربت
+================================================================================
+
+ارفع dist\AOTR-standalone.lua إلى المستودع على الفرع main، فيتحدث الرابط
+تلقائياً بدون أي تعديل عند المستخدمين. اللودر كمان بيخزّن الملف محلياً بعد
+أول تحميل، فالتشغيل الجاي بيشتغل حتى بدون نت.
